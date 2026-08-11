@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        RoadGuard AI | India Road Intelligence
+    </title>
+
+
+    <!-- =================================================
+         MAPLIBRE
+    ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    >
+
+
+    <!-- =================================================
+         GOOGLE FONT
+    ================================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .navbar {
+
+            height: 70px;
+
+            background: #0f172a;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: relative;
+
+            z-index: 100;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+        }
+
+
+        .logo-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            background: #2563eb;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: white;
+
+        }
+
+
+        .login {
+
+            background: white;
+
+            color: #0f172a !important;
+
+            padding: 9px 17px;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =================================================
+           HERO
+        ================================================== */
+
+        .hero {
+
+            background: #0f172a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 48px 20px 75px;
+
+        }
+
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 7px 15px;
+
+            border-radius: 20px;
+
+            background: rgba(37,99,235,.18);
+
+            color: #93c5fd;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: #60a5fa;
+
+        }
+
+
+        .hero p {
+
+            max-width: 680px;
+
+            margin: auto;
+
+            color: #cbd5e1;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+        }
+
+
+        .hero-buttons {
+
+            margin-top: 25px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .hero-btn {
+
+            border: none;
+
+            padding: 12px 21px;
+
+            border-radius: 9px;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+        }
+
+
+        .primary {
+
+            background: #2563eb;
+
+            color: white;
+
+        }
+
+
+        .secondary {
+
+            background: white;
+
+            color: #0f172a;
+
+        }
+
+
+        /* =================================================
+           MAP SECTION
+        ================================================== */
+
+        .map-section {
+
+            width: 94%;
+
+            max-width: 1550px;
+
+            margin: -40px auto 0;
+
+            position: relative;
+
+            z-index: 10;
+
+        }
+
+
+        .map-container {
+
+            height: 680px;
+
+            background: #dbeafe;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            border: 1px solid #cbd5e1;
+
+            box-shadow:
+                0 20px 50px
+                rgba(15,23,42,.18);
+
+        }
+
+
+        #map {
+
+            width: 100%;
+
+            height: 100%;
+
+        }
+
+
+        /* =================================================
+           MAP HEADER
+        ================================================== */
+
+        .map-header {
+
+            position: absolute;
+
+            top: 18px;
+
+            left: 18px;
+
+            z-index: 30;
+
+            background: rgba(255,255,255,.96);
+
+            padding: 13px 17px;
+
+            border-radius: 11px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.15);
+
+            min-width: 245px;
+
+        }
+
+
+        .map-header h2 {
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .map-header p {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =================================================
+           MAP TOOLBAR
+        ================================================== */
+
+        .map-toolbar {
+
+            position: absolute;
+
+            top: 18px;
+
+            right: 18px;
+
+            z-index: 30;
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            justify-content: flex-end;
+
+        }
+
+
+        .tool-btn {
+
+            border: none;
+
+            background: white;
+
+            padding: 10px 13px;
+
+            border-radius: 9px;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.15);
+
+        }
+
+
+        .tool-btn:hover {
+
+            background: #eff6ff;
+
+        }
+
+
+        .tool-btn.active {
+
+            background: #2563eb;
+
+            color: white;
+
+        }
+
+
+        /* =================================================
+           3D CONTROLS
+        ================================================== */
+
+        .three-d-controls {
+
+            position: absolute;
+
+            right: 18px;
+
+            bottom: 75px;
+
+            z-index: 30;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 6px;
+
+        }
+
+
+        .three-btn {
+
+            width: 38px;
+
+            height: 38px;
+
+            background: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,.18);
+
+        }
+
+
+        .three-btn:hover {
+
+            background: #eff6ff;
+
+        }
+
+
+        /* =================================================
+           LEGEND
+        ================================================== */
+
+        .legend {
+
+            position: absolute;
+
+            left: 18px;
+
+            bottom: 20px;
+
+            z-index: 30;
+
+            background: rgba(255,255,255,.96);
+
+            padding: 14px;
+
+            border-radius: 11px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.15);
+
+        }
+
+
+        .legend-title {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .legend-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 11px;
+
+            margin: 6px 0;
+
+        }
+
+
+        .legend-dot {
+
+            width: 10px;
+
+            height: 10px;
+
+            border-radius: 50%;
+
+        }
+
+
+        .critical {
+
+            background: #dc2626;
+
+        }
+
+
+        .high {
+
+            background: #f97316;
+
+        }
+
+
+        .medium {
+
+            background: #eab308;
+
+        }
+
+
+        .user {
+
+            background: #2563eb;
+
+        }
+
+
+        /* =================================================
+           STREET VIEW WINDOW
+        ================================================== */
+
+        .street-view-panel {
+
+            position: absolute;
+
+            top: 75px;
+
+            right: 18px;
+
+            width: 390px;
+
+            height: 300px;
+
+            z-index: 40;
+
+            background: white;
+
+            border-radius: 13px;
+
+            overflow: hidden;
+
+            display: none;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0,0,0,.3);
+
+            border: 2px solid white;
+
+        }
+
+
+        .street-view-header {
+
+            height: 42px;
+
+            background: #0f172a;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 13px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+        }
+
+
+        .close-street {
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+        }
+
+
+        #streetView {
+
+            width: 100%;
+
+            height: calc(100% - 42px);
+
+        }
+
+
+        /* =================================================
+           MAP STATUS
+        ================================================== */
+
+        .map-status {
+
+            position: absolute;
+
+            right: 18px;
+
+            bottom: 20px;
+
+            z-index: 30;
+
+            background: rgba(15,23,42,.9);
+
+            color: white;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =================================================
+           INFO CARDS
+        ================================================== */
+
+        .stats {
+
+            width: 94%;
+
+            max-width: 1550px;
+
+            margin: 25px auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .stat {
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            padding: 18px;
+
+        }
+
+
+        .stat-label {
+
+            font-size: 11px;
+
+            color: #64748b;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .stat-value {
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================== */
+
+        footer {
+
+            background: #0f172a;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            padding: 25px;
+
+            font-size: 11px;
+
+            margin-top: 50px;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media(max-width:900px) {
+
+            .hero h1 {
+
+                font-size: 34px;
+
+            }
+
+
+            .map-container {
+
+                height: 580px;
+
+            }
+
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+
+            .street-view-panel {
+
+                width: 320px;
+
+                height: 260px;
+
+            }
+
+        }
+
+
+        @media(max-width:600px) {
+
+            .nav-links a:not(.login) {
+
+                display: none;
+
+            }
+
+
+            .map-section {
+
+                width: 96%;
+
+            }
+
+
+            .map-container {
+
+                height: 500px;
+
+                border-radius: 15px;
+
+            }
+
+
+            .map-header {
+
+                top: 12px;
+
+                left: 12px;
+
+            }
+
+
+            .map-toolbar {
+
+                top: 75px;
+
+                left: 12px;
+
+                right: 12px;
+
+                justify-content: flex-start;
+
+            }
+
+
+            .street-view-panel {
+
+                top: 130px;
+
+                left: 12px;
+
+                right: 12px;
+
+                width: auto;
+
+            }
+
+
+            .legend {
+
+                display: none;
+
+            }
+
+
+            .stats {
+
+                width: 94%;
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🛣️
+        </div>
+
+        RoadGuard AI
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a href="#">
+            Home
+        </a>
+
+        <a href="#">
+            Road Map
+        </a>
+
+        <a href="#">
+            Report Damage
+        </a>
+
+        <a
+            href="#"
+            class="login"
+        >
+            Login
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<section class="hero">
+
+    <div class="badge">
+
+        INDIA ROAD INTELLIGENCE PLATFORM
+
+    </div>
+
+
+    <h1>
+
+        Explore India's Roads<br>
+
+        <span>in 3D & Street View</span>
+
+    </h1>
+
+
+    <p>
+
+        Explore satellite imagery, road networks,
+        place names and street-level views while
+        monitoring reported road damage.
+
+    </p>
+
+
+    <div class="hero-buttons">
+
+        <button
+            class="hero-btn primary"
+            id="heroLocation"
+        >
+
+            📍 My Location
+
+        </button>
+
+
+        <button
+            class="hero-btn secondary"
+            id="heroIndia"
+        >
+
+            🇮🇳 India View
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAP
+====================================================== -->
+
+<section class="map-section">
+
+    <div class="map-container">
+
+
+        <!-- MAP TITLE -->
+
+        <div class="map-header">
+
+            <h2>
+
+                🇮🇳 India Road Intelligence Map
+
+            </h2>
+
+
+            <p id="mapMessage">
+
+                Satellite + place names · 3D perspective
+
+            </p>
+
+        </div>
+
+
+        <!-- MAP BUTTONS -->
+
+        <div class="map-toolbar">
+
+            <button
+                class="tool-btn active"
+                id="satelliteBtn"
+            >
+
+                🛰 Satellite
+
+            </button>
+
+
+            <button
+                class="tool-btn"
+                id="streetBtn"
+            >
+
+                🗺 Streets
+
+            </button>
+
+
+            <button
+                class="tool-btn"
+                id="labelsBtn"
+            >
+
+                🏙 Places
+
+            </button>
+
+
+            <button
+                class="tool-btn"
+                id="streetViewBtn"
+            >
+
+                👁 Street View
+
+            </button>
+
+
+            <button
+                class="tool-btn"
+                id="indiaBtn"
+            >
+
+                🇮🇳 India
+
+            </button>
+
+
+            <button
+                class="tool-btn"
+                id="locationBtn"
+            >
+
+                📍 Locate
+
+            </button>
+
+        </div>
+
+
+        <!-- MAP -->
+
+        <div id="map"></div>
+
+
+        <!-- =================================================
+             3D CONTROLS
+        ================================================== -->
+
+        <div class="three-d-controls">
+
+            <button
+                class="three-btn"
+                id="tiltUp"
+                title="Tilt up"
+            >
+                ▲
+            </button>
+
+
+            <button
+                class="three-btn"
+                id="resetTilt"
+                title="Reset 3D view"
+            >
+                3D
+            </button>
+
+
+            <button
+                class="three-btn"
+                id="tiltDown"
+                title="Tilt down"
+            >
+                ▼
+            </button>
+
+
+            <button
+                class="three-btn"
+                id="rotateLeft"
+                title="Rotate left"
+            >
+                ↺
+            </button>
+
+
+            <button
+                class="three-btn"
+                id="rotateRight"
+                title="Rotate right"
+            >
+                ↻
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             STREET VIEW PANEL
+        ================================================== -->
+
+        <div
+            class="street-view-panel"
+            id="streetPanel"
+        >
+
+            <div class="street-view-header">
+
+                <span>
+                    👁 Google Street View
+                </span>
+
+
+                <button
+                    class="close-street"
+                    id="closeStreet"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div id="streetView"></div>
+
+        </div>
+
+
+        <!-- =================================================
+             LEGEND
+        ================================================== -->
+
+        <div class="legend">
+
+            <div class="legend-title">
+
+                ROAD DAMAGE
+
+            </div>
+
+
+            <div class="legend-row">
+
+                <span
+                    class="legend-dot critical"
+                ></span>
+
+                Critical
+
+            </div>
+
+
+            <div class="legend-row">
+
+                <span
+                    class="legend-dot high"
+                ></span>
+
+                High
+
+            </div>
+
+
+            <div class="legend-row">
+
+                <span
+                    class="legend-dot medium"
+                ></span>
+
+                Medium
+
+            </div>
+
+
+            <div class="legend-row">
+
+                <span
+                    class="legend-dot user"
+                ></span>
+
+                Your Location
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="map-status"
+            id="mapStatus"
+        >
+
+            3D Satellite
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<section class="stats">
+
+
+    <div class="stat">
+
+        <div class="stat-label">
+
+            REGION
+
+        </div>
+
+        <div class="stat-value">
+
+            🇮🇳 India
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-label">
+
+            ROAD REPORTS
+
+        </div>
+
+        <div
+            class="stat-value"
+            id="reportCount"
+        >
+
+            5
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-label">
+
+            CRITICAL ISSUES
+
+        </div>
+
+        <div class="stat-value">
+
+            2
+
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-label">
+
+            ACTIVE REPAIRS
+
+        </div>
+
+        <div class="stat-value">
+
+            3
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    © 2026 RoadGuard AI
+    · AI Road Damage Detection & Management
+
+    <br><br>
+
+    Satellite imagery © Esri and its data providers.
+
+</footer>
+
+
+<!-- =====================================================
+     MAPLIBRE
+====================================================== -->
+
+<script
+    src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+></script>
+
+
+<script>
+
+
+/* =====================================================
+   INDIA CENTER
+====================================================== */
+
+const INDIA = {
+
+    lng: 78.9629,
+
+    lat: 22.5937,
+
+    zoom: 4.7
+
+};
+
+
+/* =====================================================
+   SATELLITE
+====================================================== */
+
+const satelliteSource = {
+
+    type: "raster",
+
+    tiles: [
+
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+
+    ],
+
+    tileSize: 256
+
+};
+
+
+/* =====================================================
+   STREET MAP
+====================================================== */
+
+const streetSource = {
+
+    type: "raster",
+
+    tiles: [
+
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+
+    ],
+
+    tileSize: 256
+
+};
+
+
+/* =====================================================
+   PLACE LABELS
+====================================================== */
+
+const labelsSource = {
+
+    type: "raster",
+
+    tiles: [
+
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
+
+    ],
+
+    tileSize: 256,
+
+    opacity: 1
+
+};
+
+
+/* =====================================================
+   MAP
+====================================================== */
+
+const map = new maplibregl.Map({
+
+    container: "map",
+
+    center: [
+
+        INDIA.lng,
+
+        INDIA.lat
+
+    ],
+
+    zoom: INDIA.zoom,
+
+    pitch: 50,
+
+    bearing: 0,
+
+    minZoom: 3.5,
+
+    maxZoom: 18,
+
+    maxBounds: [
+
+        [66, 5],
+
+        [100, 38]
+
+    ],
+
+    style: {
+
+        version: 8,
+
+        sources: {
+
+            satellite:
+                satelliteSource,
+
+            streets:
+                streetSource,
+
+            labels:
+                labelsSource
+
+        },
+
+        layers: [
+
+            {
+
+                id: "satellite",
+
+                type: "raster",
+
+                source: "satellite",
+
+                layout: {
+
+                    visibility:
+                        "visible"
+
+                }
+
+            },
+
+
+            {
+
+                id: "streets",
+
+                type: "raster",
+
+                source: "streets",
+
+                layout: {
+
+                    visibility:
+                        "none"
+
+                }
+
+            },
+
+
+            {
+
+                id: "labels",
+
+                type: "raster",
+
+                source: "labels",
+
+                layout: {
+
+                    visibility:
+                        "visible"
+
+                },
+
+                paint: {
+
+                    "raster-opacity":
+                        1
+
+                }
+
+            }
+
+        ]
+
+    }
+
+});
+
+
+/* =====================================================
+   NAVIGATION CONTROL
+====================================================== */
+
+map.addControl(
+
+    new maplibregl.NavigationControl({
+
+        showCompass: true,
+
+        showZoom: true,
+
+        visualizePitch: true
+
+    }),
+
+    "bottom-right"
+
+);
+
+
+/* =====================================================
+   SCALE
+====================================================== */
+
+map.addControl(
+
+    new maplibregl.ScaleControl({
+
+        maxWidth: 120,
+
+        unit: "metric"
+
+    }),
+
+    "bottom-right"
+
+);
+
+
+/* =====================================================
+   SAMPLE ROAD DAMAGE
+====================================================== */
+
+const complaints = [
+
+    {
+
+        id: "RG-001",
+
+        lng: 73.8567,
+
+        lat: 18.5204,
+
+        road: "NH-48",
+
+        place: "Pune",
+
+        damage: "Large Pothole",
+
+        severity: "Critical",
+
+        status: "Under Inspection"
+
+    },
+
+
+    {
+
+        id: "RG-002",
+
+        lng: 77.5946,
+
+        lat: 12.9716,
+
+        road: "Bengaluru Highway",
+
+        place: "Bengaluru",
+
+        damage: "Road Crack",
+
+        severity: "High",
+
+        status: "Under Repair"
+
+    },
+
+
+    {
+
+        id: "RG-003",
+
+        lng: 72.8777,
+
+        lat: 19.0760,
+
+        road: "Western Express Highway",
+
+        place: "Mumbai",
+
+        damage: "Surface Damage",
+
+        severity: "Medium",
+
+        status: "Reported"
+
+    },
+
+
+    {
+
+        id: "RG-004",
+
+        lng: 80.2707,
+
+        lat: 13.0827,
+
+        road: "Chennai Highway",
+
+        place: "Chennai",
+
+        damage: "Large Pothole",
+
+        severity: "High",
+
+        status: "Under Repair"
+
+    },
+
+
+    {
+
+        id: "RG-005",
+
+        lng: 88.3639,
+
+        lat: 22.5726,
+
+        road: "Kolkata Road",
+
+        place: "Kolkata",
+
+        damage: "Pothole",
+
+        severity: "Critical",
+
+        status: "Reported"
+
+    }
+
+];
+
+
+/* =====================================================
+   DAMAGE MARKERS
+====================================================== */
+
+function addDamageMarkers() {
+
+
+    complaints.forEach(
+
+        complaint => {
+
+
+            let color =
+                "#eab308";
+
+
+            if (
+                complaint.severity ===
+                "Critical"
+            ) {
+
+                color =
+                    "#dc2626";
+
+            }
+
+            else if (
+                complaint.severity ===
+                "High"
+            ) {
+
+                color =
+                    "#f97316";
+
+            }
+
+
+            const element =
+                document.createElement(
+                    "div"
+                );
+
+
+            element.style.width =
+                "18px";
+
+
+            element.style.height =
+                "18px";
+
+
+            element.style.background =
+                color;
+
+
+            element.style.border =
+                "3px solid white";
+
+
+            element.style.borderRadius =
+                "50%";
+
+
+            element.style.boxShadow =
+                "0 2px 12px rgba(0,0,0,.5)";
+
+
+            element.style.cursor =
+                "pointer";
+
+
+            const popup =
+                new maplibregl.Popup({
+
+                    offset: 15
+
+                })
+
+
+                .setHTML(`
+
+                    <div style="
+                        font-family:Inter,sans-serif;
+                        min-width:190px;
+                    ">
+
+                        <strong>
+                            ${complaint.damage}
+                        </strong>
+
+                        <br><br>
+
+                        📍
+                        ${complaint.place}
+
+                        <br>
+
+                        🛣
+                        ${complaint.road}
+
+                        <br>
+
+                        <b>Severity:</b>
+                        ${complaint.severity}
+
+                        <br>
+
+                        <b>Status:</b>
+                        ${complaint.status}
+
+                        <br><br>
+
+                        <button
+                            class="popupStreetBtn"
+                            data-lat="${complaint.lat}"
+                            data-lng="${complaint.lng}"
+                            style="
+                                background:#2563eb;
+                                color:white;
+                                border:0;
+                                padding:8px 12px;
+                                border-radius:6px;
+                                cursor:pointer;
+                            "
+                        >
+                            👁 Street View
+                        </button>
+
+                    </div>
+
+                `);
+
+
+            const marker =
+
+                new maplibregl.Marker({
+
+                    element:
+                        element
+
+                })
+
+                .setLngLat([
+
+                    complaint.lng,
+
+                    complaint.lat
+
+                ])
+
+                .setPopup(popup)
+
+                .addTo(map);
+
+
+            marker.getElement()
+                .addEventListener(
+                    "click",
+                    function () {
+
+                        setTimeout(
+                            attachStreetButtons,
+                            100
+                        );
+
+                    }
+                );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   STREET VIEW BUTTONS INSIDE POPUPS
+====================================================== */
+
+function attachStreetButtons() {
+
+
+    document
+        .querySelectorAll(
+            ".popupStreetBtn"
+        )
+        .forEach(
+
+            button => {
+
+
+                button.onclick =
+                    function () {
+
+
+                        const lat =
+                            parseFloat(
+                                this.dataset.lat
+                            );
+
+
+                        const lng =
+                            parseFloat(
+                                this.dataset.lng
+                            );
+
+
+                        openStreetView(
+                            lat,
+                            lng
+                        );
+
+                    };
+
+            }
+
+        );
+
+}
+
+
+/* =====================================================
+   MAP LOAD
+====================================================== */
+
+map.on(
+
+    "load",
+
+    function () {
+
+        addDamageMarkers();
+
+        document
+            .getElementById(
+                "mapStatus"
+            )
+            .innerText =
+            "3D Satellite";
+
+    }
+
+);
+
+
+/* =====================================================
+   SATELLITE BUTTON
+====================================================== */
+
+document
+    .getElementById(
+        "satelliteBtn"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            map.setLayoutProperty(
+
+                "satellite",
+
+                "visibility",
+
+                "visible"
+
+            );
+
+
+            map.setLayoutProperty(
+
+                "streets",
+
+                "visibility",
+
+                "none"
+
+            );
+
+
+            setActive(
+                "satelliteBtn"
+            );
+
+
+            document
+                .getElementById(
+                    "mapMessage"
+                )
+                .innerText =
+                "Satellite imagery + place names";
+
+        }
+
+    );
+
+
+/* =====================================================
+   STREET MAP BUTTON
+====================================================== */
+
+document
+    .getElementById(
+        "streetBtn"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            map.setLayoutProperty(
+
+                "satellite",
+
+                "visibility",
+
+                "none"
+
+            );
+
+
+            map.setLayoutProperty(
+
+                "streets",
+
+                "visibility",
+
+                "visible"
+
+            );
+
+
+            setActive(
+                "streetBtn"
+            );
+
+
+            document
+                .getElementById(
+                    "mapMessage"
+                )
+                .innerText =
+                "Road network + place names";
+
+        }
+
+    );
+
+
+/* =====================================================
+   LABEL BUTTON
+====================================================== */
+
+document
+    .getElementById(
+        "labelsBtn"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            const current =
+                map.getLayoutProperty(
+                    "labels",
+                    "visibility"
+                );
+
+
+            if (
+                current === "none"
+            ) {
+
+                map.setLayoutProperty(
+
+                    "labels",
+
+                    "visibility",
+
+                    "visible"
+
+                );
+
+
+                this.classList.add(
+                    "active"
+                );
+
+            }
+
+            else {
+
+                map.setLayoutProperty(
+
+                    "labels",
+
+                    "visibility",
+
+                    "none"
+
+                );
+
+
+                this.classList.remove(
+                    "active"
+                );
+
+            }
+
+        }
+
+    );
+
+
+/* =====================================================
+   ACTIVE BUTTON
+====================================================== */
+
+function setActive(id) {
+
+
+    document
+        .querySelectorAll(
+            ".tool-btn"
+        )
+        .forEach(
+
+            btn => {
+
+                if (
+                    btn.id !==
+                    "labelsBtn"
+                ) {
+
+                    btn.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+
+        );
+
+
+    document
+        .getElementById(id)
+        .classList.add(
+            "active"
+        );
+
+}
+
+
+/* =====================================================
+   INDIA VIEW
+====================================================== */
+
+function indiaView() {
+
+
+    map.flyTo({
+
+        center: [
+
+            INDIA.lng,
+
+            INDIA.lat
+
+        ],
+
+        zoom:
+            INDIA.zoom,
+
+        pitch:
+            50,
+
+        bearing:
+            0,
+
+        duration:
+            1800
+
+    });
+
+
+    document
+        .getElementById(
+            "mapStatus"
+        )
+        .innerText =
+        "India 3D View";
+
+}
+
+
+document
+    .getElementById(
+        "indiaBtn"
+    )
+    .addEventListener(
+        "click",
+        indiaView
+    );
+
+
+document
+    .getElementById(
+        "heroIndia"
+    )
+    .addEventListener(
+        "click",
+        indiaView
+    );
+
+
+/* =====================================================
+   3D TILT
+====================================================== */
+
+document
+    .getElementById(
+        "tiltUp"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            let pitch =
+                map.getPitch();
+
+
+            map.easeTo({
+
+                pitch:
+                    Math.min(
+                        pitch + 10,
+                        75
+                    ),
+
+                duration:
+                    500
+
+            });
+
+        }
+
+    );
+
+
+/* =====================================================
+   TILT DOWN
+====================================================== */
+
+document
+    .getElementById(
+        "tiltDown"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            let pitch =
+                map.getPitch();
+
+
+            map.easeTo({
+
+                pitch:
+                    Math.max(
+                        pitch - 10,
+                        0
+                    ),
+
+                duration:
+                    500
+
+            });
+
+        }
+
+    );
+
+
+/* =====================================================
+   RESET 3D
+====================================================== */
+
+document
+    .getElementById(
+        "resetTilt"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            map.easeTo({
+
+                pitch:
+                    50,
+
+                bearing:
+                    0,
+
+                duration:
+                    700
+
+            });
+
+        }
+
+    );
+
+
+/* =====================================================
+   ROTATE LEFT
+====================================================== */
+
+document
+    .getElementById(
+        "rotateLeft"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            map.rotateTo(
+
+                map.getBearing() - 30,
+
+                {
+
+                    duration:
+                        500
+
+                }
+
+            );
+
+        }
+
+    );
+
+
+/* =====================================================
+   ROTATE RIGHT
+====================================================== */
+
+document
+    .getElementById(
+        "rotateRight"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            map.rotateTo(
+
+                map.getBearing() + 30,
+
+                {
+
+                    duration:
+                        500
+
+                }
+
+            );
+
+        }
+
+    );
+
+
+/* =====================================================
+   USER LOCATION
+====================================================== */
+
+let userMarker = null;
+
+
+function locateUser() {
+
+
+    if (
+        !navigator.geolocation
+    ) {
+
+        alert(
+            "Geolocation is not supported."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "mapStatus"
+        )
+        .innerText =
+        "Detecting location...";
+
+
+    navigator
+        .geolocation
+        .getCurrentPosition(
+
+            function(position) {
+
+
+                const lat =
+                    position.coords.latitude;
+
+
+                const lng =
+                    position.coords.longitude;
+
+
+                if (userMarker) {
+
+                    userMarker.remove();
+
+                }
+
+
+                const element =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                element.style.width =
+                    "22px";
+
+
+                element.style.height =
+                    "22px";
+
+
+                element.style.background =
+                    "#2563eb";
+
+
+                element.style.border =
+                    "4px solid white";
+
+
+                element.style.borderRadius =
+                    "50%";
+
+
+                element.style.boxShadow =
+                    "0 0 0 7px rgba(37,99,235,.3)";
+
+
+                userMarker =
+
+                    new maplibregl.Marker({
+
+                        element:
+                            element
+
+                    })
+
+                    .setLngLat([
+
+                        lng,
+
+                        lat
+
+                    ])
+
+                    .setPopup(
+
+                        new maplibregl.Popup()
+
+                        .setHTML(`
+
+                            <strong>
+                                📍 Your Location
+                            </strong>
+
+                            <br><br>
+
+                            Latitude:
+                            ${lat.toFixed(5)}
+
+                            <br>
+
+                            Longitude:
+                            ${lng.toFixed(5)}
+
+                        `)
+
+                    )
+
+                    .addTo(map);
+
+
+                map.flyTo({
+
+                    center: [
+
+                        lng,
+
+                        lat
+
+                    ],
+
+                    zoom: 16,
+
+                    pitch: 58,
+
+                    duration: 2000
+
+                });
+
+
+                document
+                    .getElementById(
+                        "mapStatus"
+                    )
+                    .innerText =
+                    "Your Location";
+
+
+                /*
+                =====================================
+                AUTOMATIC STREET VIEW
+                =====================================
+                */
+
+                openStreetView(
+                    lat,
+                    lng
+                );
+
+            },
+
+            function() {
+
+                alert(
+                    "Please allow location access."
+                );
+
+            },
+
+            {
+
+                enableHighAccuracy:
+                    true,
+
+                timeout:
+                    10000,
+
+                maximumAge:
+                    0
+
+            }
+
+        );
+
+}
+
+
+/* =====================================================
+   LOCATION BUTTONS
+====================================================== */
+
+document
+    .getElementById(
+        "locationBtn"
+    )
+    .addEventListener(
+        "click",
+        locateUser
+    );
+
+
+document
+    .getElementById(
+        "heroLocation"
+    )
+    .addEventListener(
+        "click",
+        locateUser
+    );
+
+
+/* =====================================================
+   STREET VIEW
+====================================================== */
+
+let streetPanorama = null;
+
+
+let googleMapsLoaded = false;
+
+
+/*
+--------------------------------------------------------
+LOAD GOOGLE MAPS API
+--------------------------------------------------------
+*/
+
+function loadGoogleMaps() {
+
+
+    if (
+        googleMapsLoaded ||
+        window.google
+    ) {
+
+        googleMapsLoaded = true;
+
+        initializeStreetView();
+
+        return;
+
+    }
+
+
+    const script =
+        document.createElement(
+            "script"
+        );
+
+
+    script.src =
+        "https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=geometry&callback=initializeStreetView";
+
+
+    script.async = true;
+
+    script.defer = true;
+
+
+    window.initializeStreetView =
+        initializeStreetView;
+
+
+    document
+        .head
+        .appendChild(script);
+
+}
+
+
+/* =====================================================
+   INITIALIZE STREET VIEW
+====================================================== */
+
+function initializeStreetView() {
+
+
+    googleMapsLoaded = true;
+
+
+    if (!streetPanorama) {
+
+
+        streetPanorama =
+            new google.maps.StreetViewPanorama(
+
+                document.getElementById(
+                    "streetView"
+                ),
+
+                {
+
+                    position: {
+
+                        lat:
+                            18.5204,
+
+                        lng:
+                            73.8567
+
+                    },
+
+                    pov: {
+
+                        heading:
+                            0,
+
+                        pitch:
+                            0
+
+                    },
+
+                    zoom:
+                        1,
+
+                    addressControl:
+                        true,
+
+                    linksControl:
+                        true,
+
+                    panControl:
+                        true,
+
+                    fullscreenControl:
+                        true
+
+                }
+
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   OPEN STREET VIEW
+====================================================== */
+
+function openStreetView(
+    lat,
+    lng
+) {
+
+
+    const panel =
+        document.getElementById(
+            "streetPanel"
+        );
+
+
+    panel.style.display =
+        "block";
+
+
+    /*
+    ------------------------------------------
+    GOOGLE MAPS NOT LOADED?
+    ------------------------------------------
+    */
+
+    if (
+        !window.google ||
+        !google.maps
+    ) {
+
+        loadGoogleMaps();
+
+
+        /*
+        Wait for API
+        */
+
+        const wait =
+            setInterval(
+
+                function() {
+
+
+                    if (
+                        window.google &&
+                        google.maps &&
+                        streetPanorama
+                    ) {
+
+                        clearInterval(wait);
+
+
+                        setStreetPosition(
+                            lat,
+                            lng
+                        );
+
+                    }
+
+                },
+
+                100
+
+            );
+
+
+        return;
+
+    }
+
+
+    if (
+        !streetPanorama
+    ) {
+
+        initializeStreetView();
+
+    }
+
+
+    setStreetPosition(
+        lat,
+        lng
+    );
+
+}
+
+
+/* =====================================================
+   SET STREET VIEW POSITION
+====================================================== */
+
+function setStreetPosition(
+    lat,
+    lng
+) {
+
+
+    streetPanorama.setPosition({
+
+        lat:
+            lat,
+
+        lng:
+            lng
+
+    });
+
+
+    streetPanorama.setPov({
+
+        heading:
+            0,
+
+        pitch:
+            0
+
+    });
+
+
+    streetPanorama.setVisible(
+        true
+    );
+
+}
+
+
+/* =====================================================
+   STREET VIEW BUTTON
+====================================================== */
+
+document
+    .getElementById(
+        "streetViewBtn"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            /*
+            Open Street View at
+            current map center.
+            */
+
+            const center =
+                map.getCenter();
+
+
+            openStreetView(
+
+                center.lat,
+
+                center.lng
+
+            );
+
+        }
+
+    );
+
+document
+    .getElementById(
+        "closeStreet"
+    )
+    .addEventListener(
+
+        "click",
+
+        function () {
+
+
+            document
+                .getElementById(
+                    "streetPanel"
+                )
+                .style.display =
+                "none";
+
+
+            if (
+                streetPanorama
+            ) {
+
+                streetPanorama.setVisible(
+                    false
+                );
+
+            }
+
+        }
+
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
